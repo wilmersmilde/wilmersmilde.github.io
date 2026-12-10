@@ -1,5 +1,205 @@
 <!DOCTYPE html>
-<html>
-<head><title>Exposition</title></head>
-<body><h1>Webpage under construction</h1></body>
+<html lang="en">
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$",  right: "$$",  display: true },
+        { left: "$",   right: "$",   display: false },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What do I think about? — Wilmer Smilde</title>
+  <meta name="description" content="From the shape of the universe to a walk on another planet, Wilmer Smilde explores how local measurements and symmetries can fit together to make a whole sphere.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    @layer article-fallback {
+      body {
+        margin: 0;
+        color: #182b3c;
+        background: #fff;
+        font: 1.1rem/1.65 Georgia, "Times New Roman", serif;
+      }
+      .page--narrow { max-width: 42rem; margin-inline: auto; padding-inline: 1.25rem; }
+      .site-header, .site-footer { font: .94rem/1.45 system-ui, sans-serif; }
+      .site-header { border-bottom: 1px solid #d8dde0; }
+      .nav, .nav__links { display: flex; align-items: center; flex-wrap: wrap; }
+      .nav { justify-content: space-between; padding-block: 1.1rem; gap: .75rem; }
+      .nav__name { font-weight: 600; }
+      .nav__links { list-style: none; gap: 1rem; padding: 0; margin: 0; }
+      a, summary { color: #24578c; text-underline-offset: .15em; }
+      a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+      .skip-link { position: absolute; left: 1rem; top: -8rem; background: white; padding: .45rem; }
+      .skip-link:focus { top: .5rem; }
+      main { padding-block: clamp(1.5rem, 4vw, 3.25rem); }
+      h1, h2 { text-wrap: balance; font-weight: 500; }
+      h1 { margin: 0 0 1rem; font-size: clamp(2.5rem, 6.5vw, 3.8rem); line-height: 1.08; letter-spacing: -.035em; }
+      .standfirst { font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.45; margin: 0; }
+      h2 { margin: 2.3rem 0 .65rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.18; }
+      p { margin: .85rem 0; }
+      figure { margin: 1.5rem 0; }
+      figcaption { font: .95rem/1.5 system-ui, sans-serif; color: #405360; margin: .7rem auto 0; max-width: 34rem; }
+      details p { font-size: 1rem; }
+      .back-link { margin-top: 2.25rem; }
+      .site-footer { border-top: 1px solid #d8dde0; color: #405360; padding-block: .8rem; }
+    }
+    .sphere-story figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 28rem;
+      margin-inline: auto;
+    }
+    .sphere-story figure img.globe { max-width: 21rem; }
+    .sphere-story .patch-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 1.25rem;
+      margin-block: 1.75rem;
+    }
+    .sphere-story .patch-pair figure { margin: 0; }
+    .sphere-story details {
+      margin-block: 1.5rem;
+      padding-inline-start: 1rem;
+      border-inline-start: 2px solid var(--color-accent, #24578c);
+    }
+    .sphere-story summary { cursor: pointer; }
+    .sphere-story math { font-size: 1.05em; }
+    @media (max-width: 34rem) {
+      .sphere-story .patch-pair { grid-template-columns: 1fr; }
+      .sphere-story .patch-pair img { max-width: 17rem; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav page page--narrow" aria-label="Primary">
+    <a class="nav__name" href="index.html">Wilmer Smilde</a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="writing.html" aria-current="location">Writing</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="page page--narrow">
+  <article class="sphere-story">
+    <h1>What do I think about?</h1>
+    <p>What is the shape of the universe? Well, not exaclty, but as a mathematician (and not a cosmologist), I am most interested in why it has a particular shape, and why equations on this shape determine what it looks like. For the universe, these are <a href="https://en.wikipedia.org/wiki/Einstein_field_equations">Einstein's equations</a>.</p>
+
+  <figure>
+    <img src="images/spacetime_lattice_analogy_white.svg"
+       alt="A grid bends around a central mass.">
+    <figcaption>
+    A visual analogy for the curvature of spacetime near a mass.
+    <br>
+      <small>
+        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/174535335">Illustration by Waddie96</a>,
+      adapted from
+        <a href="https://commons.wikimedia.org/wiki/File:Spacetime_lattice_analogy.svg">Spacetime lattice analogy</a>
+        by Mysid. Licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>.
+      </small>
+    </figcaption>
+  </figure>
+
+    <p>Einstein's equations relate the curvature of spacetime to the matter and energy inside of it. You can verify them by measuring how things move in space. The equations are <em>local</em> in this sense: you can verify them by measuring velocities and curvatures of objects at a point in time. So you don't need the entire universe to measure the curvature.</p>
+    <p>In cosmology, we assume that space looks the same on very large scales in every place and direction, so the curvature is constant everywhere. This constant gives us three options for the shape of the universe: a three-dimensional sphere if it is positive, hyperbolic space when it is negative, and flat Euclidean space if it is zero. (According to measurements, it seems that the curvature is zero, but if it is not, it is veeeeery close to zero and too small to measure at this point.)</p>
+    <p>The cool thing is that this shape is entirely determined by the local equations!! Let's see how this works on surfaces, where we can visualize what is happening.</p>
+
+    <section>
+      <h2>Curvature on surfaces</h2>
+      <p> A metric function is a way to measure the distance between two points. If you are standing on a surface, and you have a metric function, we can draw a circle around us, which consists of the points a fixed radius away from us. We can also measure the circumference of this circle. </p>
+      <p> If the surface is flat, like Euclidean space, the circumference of this circle is exactly $2\pi$ times the radius. On a sphere, the circumference of this cicle is just a little shorter than $2\pi$ times the radius. We can deduce the curvature exactly from this deficit. The curvature will be positive if the ratio is less than $2\pi$, zero when it is $2\pi$, and negative when it is bigger than $2\pi$. </p>
+      <p> In my work, I study spaces in which distance function has special properties. For example, I can look at surfaces with the special property that the curvature is exactly +1 everyhwere. That is a differential equation for the metric function. We can ask three questions.</p>
+      <ul>
+        <li>Does such a surface exist?</li>
+        <li>How many are there? When do two solutions describe the same surface?</li>
+        <li>How large a surface can we build with this property?</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>A small surface with positive constant curvature</h2>
+      <p> For the first question, we can construct a small patch. We start at a point, draw circles around us, and then bend the circumferences so that the ratio between the radii and the circumferences is exactly $2\pi \sin(r)$, as it should be for surface with constant curvature +1. Think of it as drawing lines of constant latitude. This gives us a local solution, drawn as the blue patch. We can consider this patch as a distance navigation chart of our surface.</p>
+      <figure>
+        <img src="images/vis1_patch.png" width="1540" height="969"
+             alt="A single curved blue patch with an irregular outline.">
+        <figcaption>The blue patch is one local solution. Its outline marks where we stopped drawing.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>How two surfaces agree</h2>
+      <p>Suppose I charted my blue patch and you charted you red patch on another surface with constant curvature +1. We can start at our chosen points and create a shared map using latitudes and how far we are along a circle of the same latitude. This matches up precisely because the curvature is the same for both of us. If it were different, the circumferences wouldn't line up. This way, we create a map that identifies a part of my surface with a part of your surface in a way that preserves all distances and scales. This is called a <em>local isometry</em>.</p>
+      <figure>
+        <img src="images/vis2_two_patches.png" width="906" height="385" loading="lazy"
+             alt="A yellow arrow joins a marked point on the blue patch to one on a separate red patch. A small disk is highlighted around each point.">
+        <figcaption> The two patches can have quite different outlines, but we can create a faithful distance map for discs around our chosen points.</figcaption>
+      </figure>
+      <p>We can use our common distance map to glue our patches of our surfaces together. This creates a bigger surface: we use my blue chart to navigate when we are on the blue patch, and your red chart to navigate on your red patch. On the overlap, we can use our common distance map to switch between the two charts. This way, we can start out in blue, move to the overlap, change charts and continue in red. We have enlarged a surface to a bigger surface with constant curvature +1.</p>
+      <p> We can even bring in a third chart, and create similar maps, and add it to our space. This way, we get an even larger surface of constant curvature +1.</p>
+      <div class="patch-pair">
+        <figure>
+          <img src="images/vis4_extension.png" width="982" height="807" loading="lazy"
+               alt="The red and blue patches overlap in purple, with a yellow disk inside their common region.">
+          <figcaption> Red patch and blue patch glued together. In the purple overlap we have our common map that we can use to switch between our two charts. This way they both become part of the same bigger surface.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/vis5_three_patches.png" width="1010" height="854" loading="lazy"
+               alt="A third patch outlined in green wraps across the joined blue and red patches.">
+          <figcaption>Three charts of the surface that are patched together using a common distance map</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>When the charts close up</h2>
+      <p> We can keep adding charts in this way, covering new territory while matching up the places we have already mapped out, until we hit a point where we can't seem to find any new places. We can walk in a straight line in any direction and anywhere we go will be covered by one of the charts. What we discover is that the space we are walking on is a whole sphere! No one told us before that we were on a sphere (global shape), only that the surface we were on had constant curvature +1 (local property)!</p>
+      <figure>
+        <img class="globe" src="images/vis6_full_sphere.png" width="931" height="931" loading="lazy"
+             alt="A complete round sphere covered by overlapping colored patches, with their outlines still visible.">
+        <figcaption>A bunch of charts patched together in such a way that there is no new surface to be found by walking along any straight line in any direction.</figcaption>
+      </figure>
+      <p>The sphere is <em>maximal</em> in the following sense: there no other surface that strictly contains the sphere while keeping the distance function intact. </p>
+    </section>
+
+    <section>
+      <h2>The infinitesimal rotations behind the picture</h2>
+      <p> Let us look at the blue patch again. Maybe you weren't actually on another surface than me, but just on a different point of the same surface. So we actually created distance maps for two different parts of the surface. This map is a <em>local self-equivalence</em>. </p>
+      <figure>
+        <img src="images/vis3_self_equiv.png" width="1182" height="719" loading="lazy"
+             alt="Two yellow neighborhoods on a single blue patch, with an arrow carrying the marked point in one to the marked point in the other.">
+        <figcaption>A local symmetry between two neighborhoods of the blue patch.</figcaption>
+      </figure>
+      <p> The local self-equivalence does not mean that the entire surface we are on is the same. It does mean something for the whole sphere. The local self-equivalence, or our map, must come from a <em>rotation</em> of the entire sphere! That is, the complete solutions (the sphere) has the property that every local self-equivalence (maps identifying different regions in the same space) extends to a global self-equivalence (rotations).</p>
+      <p>In my research the starting point is often a geometric equation I don't have the global model (like a globe for the constant curvature +1 surfaces). I want to know which infinitesimal symmetries will let me put its solutions together. For the sphere, we can visualize what is happening. Behind the construction of the maximal surface is the <em>integration of a Lie algebra to a Lie group</em>, namely those of the infinitesimal rotations of $\mathfrak{so}(3)$ to the actual rotations of $\operatorname{SO}(3)$.</p>
+      <p><a href="research.html">More about my research</a></p>
+    </section>
+    <p class="back-link"><a href="writing.html">← Back to writing</a></p>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="page page--narrow"><p>Last updated December 2026</p></div>
+</footer>
+</body>
 </html>
